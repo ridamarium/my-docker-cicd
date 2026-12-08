@@ -1,0 +1,22 @@
+
+name: Docker CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t my-python-app .
+
+      - name: Test Docker container
+        run: docker run --rm my-python-app
